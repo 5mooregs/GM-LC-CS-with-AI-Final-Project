@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gossip</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Gossip <span>a village whodunit</span></div>
+    <div class="hud">
+      <span id="clock" class="pill">8:00 AM</span>
+      <span id="intown" class="pill">In town: 10/10</span>
+    </div>
+    <div class="actions">
+      <button id="btn-help">How to play</button>
+      <button id="btn-accuse" class="primary">Make accusation</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <canvas id="game"></canvas>
+      <div id="dialog" class="dialog hidden">
+        <div id="dialog-name" class="dialog-name"></div>
+        <div id="dialog-body"></div>
+        <div id="dialog-hint" class="dialog-hint">Press E to close, or just walk away</div>
+      </div>
+      <div id="toasts" class="toasts"></div>
+    </section>
+
+    <aside class="board">
+      <h2>Clue Board</h2>
+      <p class="board-hint">Everything you've heard, grouped by answer.
+        <b>Fewer hops = fresher information.</b> Every retelling is a chance for details to get garbled.</p>
+      <div id="board-content"></div>
+    </aside>
+  </main>
+
+  <div id="overlay" class="overlay hidden">
+    <div id="modal-start" class="modal hidden">
+      <h1>Gossip</h1>
+      <p class="lead">Last night, <b>someone stole something precious</b> from the village.</p>
+      <p>Four villagers each saw <b>one piece</b> of what happened, but they'll head home at some
+        point today, and nobody says who they are. As the story passes from mouth to mouth,
+        details get twisted. "The baker" becomes "the banker," "the mill" becomes "the hill."
+        And word is that <b>one villager can't help embellishing</b>.</p>
+      <p>Worse, <b>the thief is still in town</b>. They're posing as an eyewitness and framing
+        someone else. Every villager has a job, and the thief's job is the answer to "who did it."</p>
+      <p>Every conversation <b>takes time</b>, so choose who to talk to carefully. Work out the truth before nightfall.</p>
+      <div class="controls">
+        <div><kbd>WASD</kbd> / <kbd>&larr;&uarr;&darr;&rarr;</kbd> move</div>
+        <div><kbd>E</kbd> / <kbd>Space</kbd> talk</div>
+      </div>
+      <h3>Choose a difficulty</h3>
+      <div class="diffs">
+        <button data-diff="easy">Easy<small>Long day, 10-min chats, fewer garbles</small></button>
+        <button data-diff="normal" class="primary">Normal<small>20-min chats, sources get fuzzy</small></button>
+        <button data-diff="hard">Hard<small>30-min chats, thief tells two lies, witnesses leave early</small></button>
+      </div>
+    </div>
+
+    <div id="modal-help" class="modal hidden">
+      <h2>How to play</h2>
+      <ul>
+        <li>Walk with <kbd>WASD</kbd> or the arrow keys. Press <kbd>E</kbd> near a villager to hear what they know.</li>
+        <li>Villagers gossip with each other when they meet (the <b>...</b> bubble). Each retelling adds a
+          <b>hop</b> and might garble a detail.</li>
+        <li>A villager who says <i>"I saw it with my own eyes"</i> <b>claims</b> to be a witness. Real witnesses go home during the day.</li>
+        <li><b>The thief</b> stays in town and poses as an eyewitness to frame someone else (on Hard, they lie about two things).
+          If two "eyewitnesses" disagree, one is lying. Check their jobs on the Clue Board: who would want to frame whom?</li>
+        <li><b>Talking takes time</b> (10, 20 or 30 minutes depending on difficulty). The clock races ahead after each chat.</li>
+        <li>On Normal and Hard, villagers forget where long rumors started. A chain ending in <b>&larr; ?</b> has an unknown source.</li>
+        <li>The Clue Board shows each answer you've heard and who told you. Trust fresh info and
+          look for answers that many people agree on.</li>
+        <li>If every story that passed through one person is wrong, that person might be the fibber.</li>
+        <li>Make your accusation any time. Solving it early earns a bonus. At 8 PM you must accuse.</li>
+      </ul>
+      <button id="help-resume" class="primary">Resume</button>
+    </div>
+
+    <div id="modal-accuse" class="modal hidden">
+      <h2 id="accuse-title">Ready to make your accusation?</h2>
+      <form id="accuse-form">
+        <div id="accuse-fields" class="fields"></div>
+        <p id="accuse-error" class="error"></p>
+        <div class="row">
+          <button type="button" id="accuse-cancel">Keep investigating</button>
+          <button type="submit" class="primary">Accuse!</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="modal-result" class="modal hidden">
+      <div id="result-content"></div>
+      <button id="play-again" class="primary">Play again</button>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/gossip.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
